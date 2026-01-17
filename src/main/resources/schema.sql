@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS url_mapping (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    long_url VARCHAR(2048) NOT NULL UNIQUE,
+    short_code VARCHAR(64) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS token_range (
+    id BIGINT PRIMARY KEY,
+    range_start BIGINT NOT NULL,
+    range_end BIGINT NOT NULL,
+    current_value BIGINT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS domain_metrics (
+    domain VARCHAR(255) PRIMARY KEY,
+    count BIGINT NOT NULL
+);
